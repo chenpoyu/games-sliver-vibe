@@ -32,7 +32,7 @@ const Loading = () => (
 function App() {
   return (
     <UserProvider>
-      <Router>
+      <Router basename="/games-sliver-vibe">
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Home />} />
