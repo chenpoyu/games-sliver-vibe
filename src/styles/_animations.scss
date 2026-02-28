@@ -1,0 +1,147 @@
+/* _animations.scss - 動畫定義（溫和過渡風格） */
+
+// === 進入動畫 ===
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// === 回饋動畫 ===
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-6px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.92;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// === 成功/失敗回饋 ===
+@keyframes success-pop {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes error-shake {
+  0% {
+    transform: translateX(0) rotateZ(0deg);
+  }
+  25% {
+    transform: translateX(-8px) rotateZ(-2deg);
+  }
+  50% {
+    transform: translateX(8px) rotateZ(2deg);
+  }
+  75% {
+    transform: translateX(-8px) rotateZ(-2deg);
+  }
+  100% {
+    transform: translateX(0) rotateZ(0deg);
+  }
+}
+
+// === 浮動動畫 ===
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+// === 印章蓋下動畫 ===
+@keyframes stamp-down {
+  0% {
+    transform: scale(2) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.95) rotate(-12deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 0.85;
+  }
+}
+
+// === 柔和呼吸燈 ===
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(200, 163, 81, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(200, 163, 81, 0.35);
+  }
+}

@@ -1,0 +1,100 @@
+/* VoiceButton.scss — 護照風格大按鈕 */
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+@use 'sass:color';
+
+.voice-button {
+  @include btn-primary($color-primary);
+  border-radius: $border-radius-lg;
+  position: relative;
+  overflow: hidden;
+
+  // 柔和光澤效果
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
+    pointer-events: none;
+    border-radius: $border-radius-lg $border-radius-lg 50% 50%;
+  }
+
+  &--primary {
+    background: linear-gradient(145deg, color.adjust($color-primary, $lightness: 5%), $color-primary);
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(145deg, color.adjust($color-primary, $lightness: 8%), color.adjust($color-primary, $lightness: 3%));
+    }
+  }
+
+  &--secondary {
+    background: linear-gradient(145deg, color.adjust($color-secondary, $lightness: 5%), $color-secondary);
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(145deg, color.adjust($color-secondary, $lightness: 8%), color.adjust($color-secondary, $lightness: 3%));
+    }
+  }
+
+  &--success {
+    background: linear-gradient(145deg, color.adjust($color-success, $lightness: 5%), $color-success);
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(145deg, color.adjust($color-success, $lightness: 8%), color.adjust($color-success, $lightness: 3%));
+    }
+  }
+
+  &--warning {
+    background: linear-gradient(145deg, color.adjust($color-warning, $lightness: 5%), $color-warning);
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(145deg, color.adjust($color-warning, $lightness: 8%), color.adjust($color-warning, $lightness: 3%));
+    }
+  }
+
+  &--lg {
+    min-width: 100px;
+    min-height: 100px;
+    font-size: $font-size-lg;
+    padding: $spacing-lg;
+  }
+
+  &--md {
+    min-width: 80px;
+    min-height: 80px;
+    font-size: $font-size-base;
+    padding: $spacing-md;
+  }
+
+  &--sm {
+    min-width: 60px;
+    min-height: 60px;
+    font-size: 18px;
+    padding: $spacing-sm;
+  }
+
+  &__emoji {
+    font-size: 2.2em;
+    display: block;
+    margin-bottom: $spacing-xs;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+  }
+
+  &__text {
+    font-weight: $font-weight-bold;
+    white-space: pre-wrap;
+    word-break: break-word;
+    letter-spacing: 0.5px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

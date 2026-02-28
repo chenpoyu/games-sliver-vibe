@@ -1,0 +1,43 @@
+@use '../../styles/variables' as *;
+
+.rhythm-pads {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-lg;
+  max-width: 350px;
+  margin: $spacing-xl auto;
+}
+
+.rhythm-pad {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid $color-border;
+  border-radius: $border-radius-lg;
+  background: rgba(255,255,255,0.9);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+    border-color: $color-gold;
+  }
+
+  &--active {
+    transform: scale(1.1);
+    border-color: $color-primary;
+    box-shadow: 0 0 20px rgba($color-primary, 0.5);
+    background: rgba($color-primary, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 2em !important;
+  }
+}

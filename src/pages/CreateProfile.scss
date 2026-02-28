@@ -1,0 +1,159 @@
+/* CreateProfile.scss — 護照建立頁面 */
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.create-profile {
+  @include game-container;
+  @include flex-center;
+  min-height: 100vh;
+
+  &__container {
+    @include passport-page;
+    max-width: 560px;
+    width: 100%;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    padding-bottom: $spacing-lg;
+    border-bottom: 2px solid rgba($color-border, 0.3);
+  }
+
+  &__icon {
+    font-size: 3em;
+    display: block;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__header h1 {
+    text-align: center;
+    margin-bottom: $spacing-sm;
+    color: $color-primary;
+    letter-spacing: 2px;
+  }
+
+  &__hint {
+    font-size: 18px;
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  &__label {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__label-icon {
+    font-size: 1.2em;
+  }
+
+  &__input {
+    font-size: $font-size-lg;
+    padding: $spacing-md $spacing-lg;
+    border: 2px solid $color-border;
+    border-radius: $border-radius-md;
+    font-family: $font-family;
+    background: white;
+    transition: all $transition-normal;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 4px rgba($color-primary, 0.1);
+      background: white;
+    }
+
+    &::placeholder {
+      color: $text-disabled;
+    }
+  }
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+}
+
+.avatar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-md;
+  background: white;
+  border: 3px solid rgba($color-border, 0.4);
+  border-radius: $border-radius-lg;
+  cursor: pointer;
+  transition: all $transition-normal;
+
+  &__emoji {
+    font-size: 2.5em;
+  }
+
+  &__label {
+    font-size: 14px;
+    color: $text-secondary;
+    font-weight: $font-weight-medium;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background: $color-cream;
+    border-color: $color-accent;
+    box-shadow: $shadow-sm;
+  }
+
+  &--selected {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.06);
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+    transform: scale(1.05);
+
+    .avatar-btn__label {
+      color: $color-primary;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+.error-message {
+  padding: $spacing-md;
+  background-color: rgba($color-error, 0.08);
+  color: $color-error;
+  border-radius: $border-radius-md;
+  font-size: $font-size-base;
+  text-align: center;
+  font-weight: $font-weight-bold;
+  border: 1px solid rgba($color-error, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  gap: $spacing-lg;
+  justify-content: center;
+  margin-top: $spacing-md;
+  padding-top: $spacing-lg;
+  border-top: 2px solid rgba($color-border, 0.2);
+
+  @include mobile {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,30 @@
+@use '../../styles/variables' as *;
+
+.replay-btn {
+  display: inline-block;
+  padding: $spacing-md $spacing-xl;
+  font-size: $font-size-lg;
+  background: linear-gradient(135deg, #85C1E9, #5DADE2);
+  color: white;
+  border: none;
+  border-radius: $border-radius-lg;
+  cursor: pointer;
+  margin: $spacing-lg 0;
+  font-family: $font-family;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(#5DADE2, 0.4);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.sound-option {
+  flex-direction: column;
+  min-width: 130px;
+  min-height: 110px;
+}

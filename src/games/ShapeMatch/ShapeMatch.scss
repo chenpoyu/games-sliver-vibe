@@ -1,0 +1,19 @@
+@use '../../styles/variables' as *;
+
+.shape-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+  margin: $spacing-lg auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: $border-radius-lg;
+  border: 3px dashed $color-gold;
+  max-width: 200px;
+}
+
+.shape-btn {
+  flex-direction: column;
+  min-width: 130px;
+  min-height: 120px;
+}

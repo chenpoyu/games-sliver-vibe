@@ -1,0 +1,71 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card-flip-game { width: 100%; padding: $spacing-sm 0; }
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-lg;
+  max-width: 520px;
+  margin: $spacing-xl auto;
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+  }
+}
+
+.flip-card {
+  aspect-ratio: 1;
+  border: 3px solid $color-border;
+  border-radius: $border-radius-lg;
+  background: $color-cream;
+  cursor: pointer;
+  position: relative;
+  font-size: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm;
+  transition: transform 0.3s ease, border-color 0.2s;
+  font-family: $font-family;
+
+  &__face {
+    position: absolute;
+    backface-visibility: hidden;
+    transition: opacity 0.3s;
+
+    &--back { opacity: 1; }
+    &--front { opacity: 0; }
+  }
+
+  &--flipped {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.05);
+    .flip-card__face--back { opacity: 0; }
+    .flip-card__face--front { opacity: 1; }
+  }
+
+  &--matched {
+    border-color: $color-success;
+    background: rgba($color-success, 0.1);
+    .flip-card__face--back { opacity: 0; }
+    .flip-card__face--front { opacity: 1; }
+  }
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+    border-color: $color-gold;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.8em;
+  }
+}
+
+/* shared styles imported in JSX */

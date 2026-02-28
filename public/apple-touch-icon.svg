@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C5F7C"/>
+      <stop offset="100%" style="stop-color:#1A4A63"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="36" fill="url(#bg)"/>
+  <rect x="12" y="12" width="156" height="156" rx="28" fill="none" stroke="#C8A351" stroke-width="2" opacity="0.5"/>
+  <!-- Brain icon -->
+  <g transform="translate(90, 78) scale(3)">
+    <g fill="none" stroke="#F5EDE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-2,-12 C-8,-12 -14,-8 -14,-2 C-14,0 -13,2 -11,3 C-13,5 -13,8 -10,10 C-8,12 -4,12 -2,10"/>
+      <path d="M2,-12 C8,-12 14,-8 14,-2 C14,0 13,2 11,3 C13,5 13,8 10,10 C8,12 4,12 2,10"/>
+      <line x1="0" y1="-12" x2="0" y2="10"/>
+      <circle cx="-6" cy="-4" r="1.5" fill="#C8A351" stroke="none"/>
+      <circle cx="6" cy="-4" r="1.5" fill="#C8A351" stroke="none"/>
+      <circle cx="-4" cy="4" r="1.5" fill="#C8A351" stroke="none"/>
+      <circle cx="4" cy="4" r="1.5" fill="#C8A351" stroke="none"/>
+    </g>
+  </g>
+  <!-- Pulse line -->
+  <g transform="translate(30, 140)" stroke="#C8A351" stroke-width="2" fill="none" stroke-linecap="round">
+    <polyline points="0,0 15,0 25,-12 35,12 45,-6 55,0 70,0 80,0 90,-10 100,10 110,0 120,0"/>
+  </g>
+  <text x="90" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#C8A351" opacity="0.6">SilverVibe</text>
+</svg>

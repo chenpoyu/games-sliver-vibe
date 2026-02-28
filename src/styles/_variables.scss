@@ -1,0 +1,74 @@
+/* _variables.scss - SCSS 變數系統 — 復健護照風格 */
+
+// === 色彩調色盤（溫暖護照風） ===
+$color-primary: #2C5F7C;        // 沉穩藍（護照封面）
+$color-secondary: #3A7D5C;      // 生機綠
+$color-accent: #D4A574;         // 溫暖棕色
+$color-success: #4CAF50;        // 成功綠
+$color-error: #E57373;          // 溫和紅
+$color-warning: #F5A623;        // 溫暖橙
+$color-light: #FAF6F0;          // 暖米白
+$color-stamp: #C62828;          // 印章紅
+$color-gold: #C8A351;           // 護照金
+$color-cream: #FFF8ED;          // 奶油色
+$color-paper: #F5EDE0;          // 紙張色
+$color-border: #D4C5A9;         // 邊框棕
+
+// === 護照快捷變數 ===
+$passport-gold: $color-gold;
+$passport-dark: #4a3728;
+
+// === 文字色 ===
+$text-primary: #2D2D2D;
+$text-secondary: #5C5C5C;
+$text-light: #FFFFFF;
+$text-disabled: #999999;
+$text-warm: #6B4226;            // 溫暖棕文字
+
+// === 背景 ===
+$bg-light: #FAF6F0;
+$bg-soft: #F5EDE0;
+$bg-gradient-soft: linear-gradient(135deg, #FAF6F0 0%, #F0E6D6 100%);
+$bg-gradient-warm: linear-gradient(160deg, #FFF8ED 0%, #F5EDE0 40%, #EDE3D3 100%);
+$bg-gradient-passport: linear-gradient(135deg, #2C5F7C 0%, #1A4A63 50%, #2C5F7C 100%);
+
+// === 字體 ===
+$font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  sans-serif;
+$font-size-base: 24px;
+$font-size-lg: 32px;
+$font-size-xl: 36px;
+$font-size-2xl: 48px;
+$font-size-3xl: 64px;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// === 圓角 ===
+$border-radius-sm: 8px;
+$border-radius-md: 12px;
+$border-radius-lg: 20px;
+$border-radius-xl: 30px;
+
+// === 陰影 ===
+$shadow-sm: 0 2px 8px rgba(44, 95, 124, 0.08);
+$shadow-md: 0 4px 16px rgba(44, 95, 124, 0.1);
+$shadow-lg: 0 8px 32px rgba(44, 95, 124, 0.14);
+$shadow-card: 0 4px 20px rgba(44, 95, 124, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+$shadow-passport: 0 8px 30px rgba(44, 95, 124, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+$shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+
+// === 動畫 ===
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+$transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// === 間距 ===
+$spacing-xs: 6px;
+$spacing-sm: 10px;
+$spacing-md: 18px;
+$spacing-lg: 26px;
+$spacing-xl: 36px;
+$spacing-2xl: 52px;
+$spacing-3xl: 64px;

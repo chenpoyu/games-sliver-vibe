@@ -1,0 +1,517 @@
+/* IdiomGame.scss — 成語填字（護照風格） */
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.idiom-game {
+  width: 100%;
+}
+
+/* === 說明卡片 === */
+.intro-card {
+  @include passport-page;
+  background: rgba(255, 255, 255, 0.95);
+  padding: $spacing-2xl;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+
+  &__icon {
+    font-size: 4em;
+    margin-bottom: $spacing-md;
+    animation: bounce-in 0.8s ease-out;
+  }
+
+  h2 {
+    font-size: $font-size-2xl;
+    color: $color-primary;
+    margin-bottom: $spacing-sm;
+    letter-spacing: 2px;
+  }
+
+  &__divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $color-gold, transparent);
+    margin: $spacing-md auto $spacing-xl;
+  }
+}
+
+.intro-rules {
+  text-align: left;
+  max-width: 500px;
+  margin: 0 auto $spacing-xl;
+}
+
+.intro-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  background: rgba($color-cream, 0.8);
+  border-radius: $border-radius-md;
+  border-left: 4px solid $color-gold;
+  font-size: $font-size-base;
+  line-height: 1.6;
+
+  &__icon {
+    font-size: 1.5em;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    color: $text-warm;
+    strong { color: $color-primary; }
+  }
+}
+
+.intro-demo {
+  background: rgba($color-cream, 0.5);
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  border: 2px dashed rgba($color-gold, 0.4);
+
+  &__title {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    margin-bottom: $spacing-md;
+    font-weight: $font-weight-bold;
+  }
+
+  &__example {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+  }
+
+  &__answer {
+    font-size: $font-size-lg;
+    color: $color-success;
+    font-weight: $font-weight-bold;
+    margin: 0;
+  }
+}
+
+.start-button-area {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-lg 0;
+}
+
+/* === 遊戲階段 === */
+.game-phase {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+  border-radius: $border-radius-lg;
+  animation: fade-in 0.4s ease-out;
+  border: 1px solid rgba($color-border, 0.3);
+
+  &--start {
+    background: linear-gradient(135deg, #E8F5EC 0%, #D4EDDA 100%);
+    border: none;
+    padding: $spacing-xl $spacing-lg;
+  }
+
+  &--playing {
+    @include passport-page;
+    background: linear-gradient(135deg, $color-cream 0%, #F0E6F5 100%);
+  }
+
+  &--transitioning {
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+  }
+
+  &--perfect {
+    @include passport-page;
+    background: linear-gradient(135deg, #FFF8ED 0%, #FFE8C8 100%);
+  }
+
+  &--good {
+    @include passport-page;
+    background: linear-gradient(135deg, #E8F5E9 0%, #D4EDDA 100%);
+  }
+
+  &--ok {
+    @include passport-page;
+    background: linear-gradient(135deg, #F5F8E9 0%, #E8EDC8 100%);
+  }
+}
+
+.phase-content {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  animation: fade-in 0.4s ease-out;
+
+  h2 {
+    font-size: $font-size-2xl;
+    margin-bottom: $spacing-lg;
+    color: $color-primary;
+    letter-spacing: 1px;
+  }
+}
+
+/* === 遊戲頂部 === */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-md $spacing-lg;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: $border-radius-lg;
+  gap: $spacing-lg;
+  border: 1px solid rgba($color-border, 0.2);
+}
+
+.progress {
+  flex: 1;
+  min-width: 200px;
+
+  &__text {
+    display: block;
+    font-size: 16px;
+    color: $text-secondary;
+    margin-bottom: $spacing-xs;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.progress-bar {
+  height: 20px;
+  background: rgba($color-border, 0.2);
+  border-radius: $border-radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-inset;
+
+  &__fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-secondary, $color-success);
+    transition: width 0.5s ease;
+    border-radius: $border-radius-md;
+  }
+}
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  background: rgba($color-gold, 0.1);
+  border-radius: $border-radius-md;
+  border: 1px solid rgba($color-gold, 0.3);
+
+  &__icon { font-size: 1.5em; }
+  &__value {
+    font-size: $font-size-xl;
+    color: $color-primary;
+    font-weight: $font-weight-bold;
+  }
+}
+
+/* === 成語顯示 === */
+.idiom-container {
+  padding: $spacing-xl;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-card;
+  border: 1px solid rgba($color-border, 0.2);
+}
+
+.idiom-title {
+  font-size: $font-size-lg;
+  color: $color-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.idiom-display {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-xl;
+  background: linear-gradient(135deg, $color-cream, #F5E6D3);
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($color-border, 0.2);
+}
+
+.idiom-text {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-md;
+  font-size: 3.5em;
+  font-weight: $font-weight-bold;
+  line-height: 1.4;
+}
+
+.idiom-char {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  padding: $spacing-md;
+  background: white;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  border: 2px solid rgba($color-border, 0.15);
+  color: $color-primary;
+  transition: all 0.3s ease;
+  font-size: 0.8em;
+
+  &--blank {
+    background: rgba($color-gold, 0.15);
+    border: 3px dashed $color-gold;
+    color: $color-gold;
+    animation: pulse 1.5s infinite;
+  }
+
+  &--answer {
+    animation: stamp-down 0.4s ease-out;
+  }
+
+  &--correct {
+    background: rgba($color-success, 0.15);
+    border-color: $color-success;
+    color: $color-success;
+  }
+
+  &--wrong {
+    background: rgba($color-error, 0.1);
+    border-color: $color-error;
+    color: $color-error;
+  }
+}
+
+/* === 選項按鈕 === */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.option-btn {
+  padding: $spacing-lg;
+  border: 3px solid rgba($color-border, 0.3);
+  border-radius: $border-radius-lg;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: $shadow-card;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: $color-primary;
+    box-shadow: $shadow-passport;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &__char {
+    font-size: 2.5em;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    display: block;
+  }
+
+  &--correct {
+    background: rgba($color-success, 0.12) !important;
+    border-color: $color-success !important;
+    animation: stamp-down 0.4s ease-out;
+
+    .option-btn__char { color: $color-success; }
+  }
+
+  &--wrong {
+    background: rgba($color-error, 0.08) !important;
+    border-color: $color-error !important;
+
+    .option-btn__char { color: $color-error; }
+  }
+
+  &--selected:not(.option-btn--correct):not(.option-btn--wrong) {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.2);
+  }
+}
+
+/* === 答案回饋 === */
+.answer-feedback {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-lg $spacing-xl;
+  border-radius: $border-radius-lg;
+  margin: $spacing-lg 0;
+  animation: fade-in 0.3s ease-out;
+
+  &--correct {
+    background: rgba($color-success, 0.1);
+    border: 2px solid rgba($color-success, 0.3);
+  }
+
+  &--wrong {
+    background: rgba($color-error, 0.06);
+    border: 2px solid rgba($color-error, 0.2);
+  }
+
+  &__icon {
+    font-size: 2em;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    text-align: left;
+    font-size: $font-size-base;
+    line-height: 1.6;
+    color: $text-warm;
+
+    strong {
+      color: $color-primary;
+    }
+  }
+}
+
+/* === 提示區 === */
+.hint-area {
+  margin: $spacing-lg 0;
+}
+
+.hint-button {
+  padding: $spacing-md $spacing-xl;
+  border: 2px solid rgba($color-warning, 0.4);
+  border-radius: $border-radius-md;
+  background: rgba($color-warning, 0.08);
+  color: $text-warm;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba($color-warning, 0.15);
+    border-color: $color-warning;
+  }
+
+  &--used {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.hint-text {
+  margin-top: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  background: rgba($color-warning, 0.06);
+  border-radius: $border-radius-md;
+  border-left: 4px solid $color-warning;
+  color: $text-warm;
+  font-size: $font-size-base;
+  animation: fade-in 0.3s ease-out;
+}
+
+/* === 下一題按鈕 === */
+.next-button-area {
+  margin-top: $spacing-xl;
+  animation: fade-in 0.3s ease-out;
+}
+
+/* === 結果卡片 === */
+.result-card {
+  @include passport-page;
+  background: rgba(255, 255, 255, 0.95);
+  padding: $spacing-2xl;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+
+  &__divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $color-gold, transparent);
+    margin: $spacing-md auto $spacing-xl;
+  }
+}
+
+.result-icon {
+  font-size: 4em;
+  margin-bottom: $spacing-md;
+  animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.result-score-circle {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+
+  &__number {
+    font-size: 4em;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    line-height: 1;
+  }
+
+  &__total {
+    font-size: $font-size-xl;
+    color: $text-secondary;
+  }
+}
+
+.result-detail-stats {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+}
+
+.result-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-md $spacing-lg;
+  background: rgba($color-cream, 0.8);
+  border-radius: $border-radius-md;
+  min-width: 100px;
+
+  &__label {
+    font-size: 15px;
+    color: $text-secondary;
+  }
+
+  &__value {
+    font-size: $font-size-lg;
+    color: $color-primary;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.result-encouragement {
+  font-size: $font-size-lg;
+  color: $text-warm;
+  padding: $spacing-md $spacing-xl;
+  background: rgba($color-gold, 0.08);
+  border-radius: $border-radius-md;
+  border-left: 4px solid $color-gold;
+}
+
+.result-actions {
+  display: flex;
+  gap: $spacing-lg;
+  justify-content: center;
+  flex-wrap: wrap;
+}

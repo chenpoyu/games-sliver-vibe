@@ -1,0 +1,368 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+
+.grocery-game {
+  padding: 1.5rem 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+  }
+}
+
+.game-phase {
+  animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.phase-content {
+  text-align: center;
+
+  h2 {
+    font-size: 1.6rem;
+    color: $passport-dark;
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* ── Intro Card ── */
+.intro-card {
+  background: linear-gradient(135deg, #fffaf0, #fef3e2);
+  border-radius: 20px;
+  padding: 2rem 1.5rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 2px solid $passport-gold;
+  margin-bottom: 1.2rem;
+
+  &__icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.3rem;
+  }
+
+  &__divider {
+    width: 60px;
+    height: 3px;
+    background: $passport-gold;
+    border-radius: 2px;
+    margin: 0.8rem auto 1.2rem;
+  }
+}
+
+.round-badge {
+  display: inline-block;
+  background: $passport-gold;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+}
+
+.intro-rules {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.intro-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  background: rgba(255,255,255,0.7);
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+
+  &__icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  &__text {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #4a3728;
+  }
+}
+
+/* ── Start Button ── */
+.start-button-area {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+
+  .voice-button {
+    min-width: 240px;
+    font-size: 1.3rem;
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba($passport-gold, 0.35);
+  }
+}
+
+/* ── Memorizing Phase ── */
+.game-phase--memorizing {
+  .phase-content h2 {
+    color: #d35400;
+    animation: pulse-text 1s ease infinite alternate;
+  }
+}
+
+@keyframes pulse-text {
+  from { transform: scale(1); }
+  to   { transform: scale(1.04); }
+}
+
+.countdown-display {
+  margin: 0.8rem auto 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #e74c3c;
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    background: #fff3f0;
+    border: 3px solid #e74c3c;
+    animation: countdown-pop 1s ease infinite;
+  }
+
+  &__text {
+    font-size: 1.1rem;
+    color: #888;
+    margin-top: 0.3rem;
+  }
+}
+
+@keyframes countdown-pop {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+
+.items-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.item-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  border: 2px solid $passport-gold;
+  animation: item-pop-in 0.4s ease backwards;
+  text-align: center;
+
+  &--large {
+    min-width: 100px;
+  }
+
+  &__emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  &__name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: $passport-dark;
+  }
+}
+
+@keyframes item-pop-in {
+  from { opacity: 0; transform: scale(0.6) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.memorize-hint {
+  font-size: 1.1rem;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+/* ── Answering Phase ── */
+.selected-count {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 0.8rem;
+
+  strong {
+    color: $passport-gold;
+    font-size: 1.4rem;
+  }
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.item-select-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1.1rem 1rem;
+  border-radius: 16px;
+  border: 2.5px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  font-family: inherit;
+  min-height: 100px;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &__emoji {
+    font-size: 2.2rem;
+    display: block;
+  }
+
+  &__name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #444;
+  }
+
+  &__check {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 1.3rem;
+    color: #27ae60;
+    font-weight: 700;
+  }
+
+  &--selected {
+    border-color: #27ae60;
+    background: #eafaf1;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+  }
+}
+
+.submit-area {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+
+  .voice-button {
+    min-width: 200px;
+    font-size: 1.2rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 14px;
+  }
+}
+
+/* ── Result Phase ── */
+.result-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border: 2px solid $passport-gold;
+  margin-bottom: 1.2rem;
+
+  &__divider {
+    width: 60px;
+    height: 3px;
+    background: $passport-gold;
+    border-radius: 2px;
+    margin: 0.8rem auto 1rem;
+  }
+}
+
+.result-icon {
+  font-size: 4rem;
+  margin-bottom: 0.3rem;
+}
+
+.game-phase--success .result-card {
+  border-color: #27ae60;
+  background: linear-gradient(135deg, #eafaf1, #d5f5e3);
+}
+
+.game-phase--partial .result-card {
+  border-color: #e67e22;
+  background: linear-gradient(135deg, #fef9e7, #fdebd0);
+}
+
+.result-comparison {
+  margin: 1rem 0;
+
+  &__section h3 {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  &__item {
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    &--correct {
+      background: #d5f5e3;
+      color: #27ae60;
+    }
+
+    &--missed {
+      background: #fadbd8;
+      color: #c0392b;
+    }
+  }
+}
+
+.result-encouragement {
+  font-size: 1.15rem;
+  color: #666;
+  margin-top: 0.8rem;
+  line-height: 1.5;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+
+  .voice-button {
+    min-width: 220px;
+    font-size: 1.15rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 14px;
+  }
+}

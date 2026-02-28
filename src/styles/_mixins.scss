@@ -1,0 +1,197 @@
+/* _mixins.scss - SCSS Mixins — 復健護照風格 */
+@use './variables' as *;
+
+// === 佈局 Mixins ===
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+// === 按鈕基礎樣式 ===
+@mixin btn-base {
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: $font-family;
+  font-weight: $font-weight-bold;
+  border-radius: $border-radius-lg;
+  transition: all $transition-bounce;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  min-height: 80px;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: $spacing-sm;
+  position: relative;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-primary($bg: $color-primary) {
+  @include btn-base;
+  background: $bg;
+  color: $text-light;
+  font-size: $font-size-lg;
+  box-shadow: $shadow-card;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: $shadow-lg;
+    filter: brightness(1.08);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.95);
+  }
+}
+
+// === 響應式斷點 ===
+@mixin mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 769px) and (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+// === 遊戲容器（護照翻頁風格） ===
+@mixin game-container {
+  min-height: 100vh;
+  padding: $spacing-xl;
+  background: $bg-gradient-warm;
+  position: relative;
+
+  // 微妙的紙張紋理
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba($color-accent, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba($color-primary, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba($color-secondary, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @include mobile {
+    padding: $spacing-lg $spacing-md;
+  }
+}
+
+// === 護照卡片樣式 ===
+@mixin card {
+  background: $color-cream;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-card;
+  padding: $spacing-lg;
+  transition: all $transition-normal;
+  border: 1px solid rgba($color-border, 0.3);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-passport;
+  }
+}
+
+// === 護照頁面風格 ===
+@mixin passport-page {
+  background: $color-cream;
+  border: 2px solid $color-border;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-passport;
+  padding: $spacing-2xl $spacing-xl;
+  position: relative;
+  overflow: hidden;
+
+  // 護照頁面頂部裝飾線
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, $color-primary, $color-gold, $color-primary);
+  }
+
+  // 角落浮水印裝飾
+  &::after {
+    content: '✦';
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 1.5em;
+    color: rgba($color-gold, 0.15);
+  }
+}
+
+// === 章節標題裝飾 ===
+@mixin section-title {
+  text-align: center;
+  position: relative;
+  padding-bottom: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $color-gold, transparent);
+    border-radius: 2px;
+  }
+}
+
+// === 印章效果 ===
+@mixin stamp-effect {
+  display: inline-block;
+  border: 3px solid $color-stamp;
+  border-radius: 50%;
+  padding: $spacing-md $spacing-lg;
+  color: $color-stamp;
+  font-weight: $font-weight-bold;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}

@@ -1,0 +1,36 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+/* Shared simple game styles */
+.simple-game { width: 100%; }
+.intro-card { @include passport-page; background: rgba(255,255,255,0.95); padding: $spacing-2xl; text-align: center; margin-bottom: $spacing-xl;
+  &__icon { font-size: 4em; margin-bottom: $spacing-md; }
+  &__divider { width: 80px; height: 3px; background: linear-gradient(90deg, transparent, $color-gold, transparent); margin: $spacing-md auto $spacing-xl; }
+}
+.intro-rules { text-align: left; max-width: 500px; margin: 0 auto; }
+.intro-rule { display: flex; align-items: flex-start; gap: $spacing-md; margin-bottom: $spacing-md; padding: $spacing-md; background: rgba($color-cream,0.8); border-radius: $border-radius-md; border-left: 4px solid $color-gold; font-size: $font-size-base;
+  &__icon { font-size: 1.5em; flex-shrink: 0; }
+  &__text { color: $text-warm; strong { color: $color-primary; } }
+}
+.game-phase { min-height: 50vh; display: flex; align-items: center; justify-content: center; padding: $spacing-2xl $spacing-xl; border-radius: $border-radius-lg; animation: fade-in 0.4s ease-out;
+  &--start { background: linear-gradient(135deg, #FFF8ED, #FFE8C8); border: none; padding: $spacing-2xl $spacing-lg; }
+  &--playing { @include passport-page; background: linear-gradient(135deg, $color-cream, #E8EDF5); }
+  &--result, &--success { @include passport-page; background: linear-gradient(135deg, #E8F5E9, #D4EDDA); }
+}
+.phase-content { width: 100%; max-width: 800px; text-align: center; h2 { font-size: $font-size-2xl; color: $color-primary; margin-bottom: $spacing-xl; @include mobile { font-size: $font-size-xl; } } }
+.start-button-area, .submit-area { display: flex; justify-content: center; padding: $spacing-lg 0; }
+.result-card { text-align: center; margin-bottom: $spacing-xl; &__divider { width: 80px; height: 3px; background: linear-gradient(90deg, transparent, $color-gold, transparent); margin: $spacing-md auto; } }
+.result-icon { font-size: 4em; margin-bottom: $spacing-md; }
+.result-score { font-size: $font-size-xl; color: $color-primary; font-weight: $font-weight-bold; margin-bottom: $spacing-md; }
+.result-encouragement { font-size: $font-size-base; color: $text-secondary; margin-bottom: $spacing-lg; }
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: $spacing-lg; }
+.game-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: $spacing-lg; margin: $spacing-xl 0; }
+.game-option-btn { @include btn-base; min-width: 130px; min-height: 90px; padding: $spacing-lg; font-size: $font-size-lg; background: $color-cream; border: 2px solid $color-border; border-radius: $border-radius-lg; cursor: pointer; transition: all 0.2s ease; font-family: $font-family;
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-md; border-color: $color-gold; }
+  &--selected { background: rgba($color-primary, 0.1); border-color: $color-primary; box-shadow: 0 0 0 3px rgba($color-primary, 0.2); }
+  &--correct { background: rgba($color-success, 0.15); border-color: $color-success; }
+  &--wrong { background: rgba($color-error, 0.1); border-color: $color-error; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  @include mobile { min-width: 110px; min-height: 80px; font-size: $font-size-base; padding: $spacing-md; }
+}
+.round-badge { font-size: $font-size-base; color: $color-gold; font-weight: $font-weight-bold; margin-bottom: $spacing-sm; }
+.game-stats-bar { display: flex; justify-content: center; gap: $spacing-xl; margin-bottom: $spacing-lg; font-size: $font-size-base; color: $text-secondary; span { font-weight: $font-weight-bold; color: $color-primary; } }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C5F7C"/>
+      <stop offset="100%" style="stop-color:#1A4A63"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0.3)"/>
+      <stop offset="100%" style="stop-color:rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect x="2" y="2" width="60" height="60" rx="14" ry="14" fill="url(#bg)"/>
+  <!-- Shine overlay -->
+  <rect x="2" y="2" width="60" height="30" rx="14" ry="14" fill="url(#shine)" opacity="0.4"/>
+  <!-- Gold border accent -->
+  <rect x="6" y="6" width="52" height="52" rx="10" ry="10" fill="none" stroke="#C8A351" stroke-width="1.5" opacity="0.6"/>
+  <!-- Brain icon - stylized -->
+  <g transform="translate(32, 28)" fill="none" stroke="#F5EDE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left hemisphere -->
+    <path d="M-2,-12 C-8,-12 -14,-8 -14,-2 C-14,0 -13,2 -11,3 C-13,5 -13,8 -10,10 C-8,12 -4,12 -2,10"/>
+    <!-- Right hemisphere -->
+    <path d="M2,-12 C8,-12 14,-8 14,-2 C14,0 13,2 11,3 C13,5 13,8 10,10 C8,12 4,12 2,10"/>
+    <!-- Center line -->
+    <line x1="0" y1="-12" x2="0" y2="10"/>
+    <!-- Neural connections -->
+    <circle cx="-6" cy="-4" r="1.5" fill="#C8A351" stroke="none"/>
+    <circle cx="6" cy="-4" r="1.5" fill="#C8A351" stroke="none"/>
+    <circle cx="-4" cy="4" r="1.5" fill="#C8A351" stroke="none"/>
+    <circle cx="4" cy="4" r="1.5" fill="#C8A351" stroke="none"/>
+  </g>
+  <!-- Pulse/heartbeat lines -->
+  <g transform="translate(12, 48)" stroke="#C8A351" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="0,0 6,0 10,-6 14,6 18,-3 22,0 28,0 32,0 36,-5 40,5 44,0"/>
+  </g>
+  <!-- SV text -->
+  <text x="32" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="bold" fill="#C8A351" opacity="0.7">SV</text>
+</svg>

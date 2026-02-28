@@ -1,0 +1,50 @@
+@use '../../styles/variables' as *;
+
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-lg;
+  max-width: 400px;
+  margin: $spacing-xl auto;
+}
+
+.season-card {
+  padding: $spacing-lg;
+  border: 3px solid $color-border;
+  border-radius: $border-radius-lg;
+  background: rgba(255,255,255,0.9);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  font-family: $font-family;
+
+  &__emoji { font-size: 2.5em; }
+  &__name { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $text-warm; }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: $color-gold;
+  }
+
+  &--correct {
+    background: rgba($color-success, 0.15);
+    border-color: $color-success;
+  }
+
+  &--wrong {
+    background: rgba($color-error, 0.1);
+    border-color: $color-error;
+  }
+
+  &:disabled { cursor: not-allowed; }
+
+  @media (max-width: 480px) {
+    padding: $spacing-md;
+    &__emoji { font-size: 2em; }
+    &__name { font-size: $font-size-base; }
+  }
+}

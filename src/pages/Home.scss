@@ -1,0 +1,535 @@
+/* Home.scss — 復健護照風格首頁 (WCAG 2.1 AA) */
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+@use 'sass:color';
+
+.home {
+  @include game-container;
+  animation: fade-in 0.5s ease-out;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  // === 護照封面（選擇護照/空白狀態）===
+  &__passport-cover {
+    @include flex-column-center;
+    background: $bg-gradient-passport;
+    border-radius: $border-radius-xl;
+    padding: $spacing-2xl $spacing-xl;
+    margin-bottom: $spacing-2xl;
+    color: $text-light;
+    box-shadow: $shadow-passport;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid rgba($color-gold, 0.4);
+
+    // 裝飾花邊
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 2px solid rgba($color-gold, 0.15);
+      border-radius: $border-radius-xl;
+      margin: 12px;
+      pointer-events: none;
+    }
+
+    // 底部裝飾
+    &::after {
+      content: '❖ SilverVibe ❖';
+      position: absolute;
+      bottom: 16px;
+      font-size: 0.8em;
+      color: rgba($color-gold, 0.35);
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      color: $text-light;
+      font-size: $font-size-2xl;
+      margin-bottom: $spacing-sm;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: 4px;
+
+      @include mobile {
+        font-size: $font-size-xl;
+        letter-spacing: 2px;
+      }
+    }
+  }
+
+  &__passport-emblem {
+    font-size: 4em;
+    margin-bottom: $spacing-md;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  }
+
+  &__passport-subtitle {
+    font-size: $font-size-base;
+    color: rgba($color-gold, 0.9);
+    margin-bottom: $spacing-md;
+    letter-spacing: 2px;
+  }
+
+  &__passport-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $color-gold, transparent);
+    margin: $spacing-md 0;
+  }
+
+  &__subtitle {
+    font-size: $font-size-lg;
+    color: rgba($text-light, 0.9);
+    margin: 0;
+  }
+
+  // === 主頁標題列（護照風格）===
+  &__header {
+    @include passport-page;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-xl;
+    padding: $spacing-lg $spacing-2xl;
+    gap: $spacing-lg;
+
+    @include mobile {
+      flex-direction: column;
+      text-align: center;
+      padding: $spacing-lg;
+    }
+  }
+
+  &__header-top {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+  }
+
+  &__header-emblem {
+    font-size: 3em;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+
+  &__header-info {
+    h1 {
+      font-size: $font-size-xl;
+      color: $color-primary;
+      margin-bottom: $spacing-xs;
+      letter-spacing: 2px;
+
+      @include mobile {
+        font-size: $font-size-lg;
+      }
+    }
+  }
+
+  &__welcome {
+    font-size: $font-size-base;
+    color: $text-warm;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin: 0;
+    font-weight: $font-weight-medium;
+  }
+
+  &__welcome-avatar {
+    font-size: 1.5em;
+  }
+
+  &__header-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, $color-primary, color.adjust($color-primary, $lightness: -8%));
+    color: $text-light;
+    border-radius: $border-radius-md;
+    padding: $spacing-sm $spacing-lg;
+    box-shadow: $shadow-sm;
+  }
+
+  &__badge-label {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  &__badge-count {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+  }
+
+  // === 每週復健計劃區 ===
+  &__rehab-plan {
+    margin-bottom: $spacing-2xl;
+  }
+
+  // === 章節標題 ===
+  &__section-title {
+    @include section-title;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+
+    h2 {
+      margin: 0;
+      font-size: $font-size-lg;
+      color: $text-warm;
+    }
+  }
+
+  &__section-icon {
+    font-size: 1.6em;
+  }
+
+  // === 遊戲卡片網格（支援16+遊戲）===
+  &__games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-2xl;
+
+    @include mobile {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-md;
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // === 護照選擇列表 ===
+  &__profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-2xl;
+    width: 100%;
+    max-width: 600px;
+
+    @include mobile {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-md;
+    }
+  }
+
+  &__action {
+    @include flex-center;
+    margin-top: $spacing-lg;
+    gap: $spacing-lg;
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+
+  &__footer {
+    @include flex-center;
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 2px solid rgba($color-border, 0.3);
+    gap: $spacing-lg;
+  }
+
+  &--profile-select {
+    @include flex-column-center;
+  }
+
+  &--empty {
+    @include flex-column-center;
+    justify-content: center;
+  }
+}
+
+// === 遊戲卡片（護照內頁風格, WCAG A11y）===
+.game-card {
+  @include passport-page;
+  cursor: pointer;
+  text-align: center;
+  padding: $spacing-lg;
+  animation: fade-in 0.5s ease-out both;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-passport;
+    border-color: $color-gold;
+  }
+
+  &:focus-visible {
+    outline: 4px solid $color-primary;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba($color-primary, 0.25);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  &__category {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: 4px 16px;
+    border-radius: 20px;
+    color: $text-light;
+    font-size: 14px;
+    font-weight: $font-weight-bold;
+    letter-spacing: 1px;
+    align-self: flex-start;
+  }
+
+  &__emoji {
+    font-size: 3em;
+    margin: $spacing-sm 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+
+    @include mobile {
+      font-size: 2.5em;
+    }
+  }
+
+  &__name {
+    font-size: $font-size-lg;
+    color: $color-primary;
+    margin: 0 0 $spacing-xs;
+    font-weight: $font-weight-bold;
+
+    @include mobile {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__desc {
+    font-size: 18px;
+    color: $text-secondary;
+    margin: 0;
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  &__play {
+    margin-top: auto;
+    padding-top: $spacing-md;
+    font-size: 18px;
+    color: $color-gold;
+    font-weight: $font-weight-bold;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover &__play {
+    opacity: 1;
+  }
+}
+
+// === 護照選擇卡片 ===
+.profile-card {
+  animation: fade-in 0.5s ease-out both;
+
+  .voice-button {
+    width: 100%;
+    background: $color-cream;
+    color: $color-primary;
+    border: 2px solid $color-border;
+    box-shadow: $shadow-card;
+
+    &:hover:not(:disabled) {
+      background: white;
+      border-color: $color-gold;
+      box-shadow: $shadow-passport;
+    }
+
+    .voice-button__emoji {
+      font-size: 2.5em;
+    }
+
+    .voice-button__text {
+      color: $color-primary;
+      font-size: $font-size-base;
+    }
+  }
+
+  @include mobile {
+    min-height: 100px;
+  }
+}
+
+// === 復健計劃卡片 ===
+.rehab-plan-card {
+  @include passport-page;
+  padding: $spacing-xl;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    h2 {
+      margin: 0;
+      font-size: $font-size-lg;
+      color: $color-primary;
+    }
+  }
+
+  &__icon {
+    font-size: 2em;
+  }
+}
+
+// === 每週計劃表 ===
+.weekly-plan {
+  &__tip {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    background: rgba($color-primary, 0.06);
+    border-radius: $border-radius-md;
+    padding: $spacing-md $spacing-lg;
+    margin-bottom: $spacing-lg;
+    border-left: 4px solid $color-primary;
+
+    p {
+      margin: 0;
+      font-size: 20px;
+      color: $text-primary;
+      line-height: 1.6;
+
+      strong {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__tip-icon {
+    font-size: 1.5em;
+    flex-shrink: 0;
+  }
+
+  &__days {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__day {
+    display: flex;
+    align-items: stretch;
+    background: rgba($color-cream, 0.6);
+    border-radius: $border-radius-md;
+    border: 1px solid rgba($color-border, 0.2);
+    overflow: hidden;
+    transition: all $transition-normal;
+
+    &:hover {
+      box-shadow: $shadow-sm;
+      border-color: rgba($color-gold, 0.3);
+    }
+
+    &--today {
+      background: rgba($color-primary, 0.06);
+      border-color: $color-primary;
+      border-width: 2px;
+      box-shadow: $shadow-card;
+
+      .weekly-plan__day-header {
+        background: $color-primary;
+        color: $text-light;
+      }
+    }
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+
+  &__day-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    padding: $spacing-md;
+    background: rgba($color-accent, 0.15);
+    gap: $spacing-xs;
+
+    @include mobile {
+      flex-direction: row;
+      gap: $spacing-md;
+      min-width: auto;
+    }
+  }
+
+  &__day-icon {
+    font-size: 1.8em;
+  }
+
+  &__day-name {
+    font-size: 20px;
+    font-weight: $font-weight-bold;
+    letter-spacing: 1px;
+  }
+
+  &__today-badge {
+    background: $color-warning;
+    color: white;
+    font-size: 14px;
+    font-weight: $font-weight-bold;
+    padding: 2px 10px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+  }
+
+  &__day-body {
+    flex: 1;
+    padding: $spacing-md $spacing-lg;
+
+    @include mobile {
+      padding: $spacing-md;
+    }
+  }
+
+  &__day-label {
+    font-size: $font-size-base;
+    color: $color-primary;
+    display: block;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__day-focus {
+    font-size: 18px;
+    color: $text-secondary;
+    margin: 0 0 $spacing-sm;
+  }
+
+  &__day-games {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  &__game-tag {
+    display: inline-block;
+    background: rgba($color-primary, 0.08);
+    color: $color-primary;
+    font-size: 16px;
+    font-weight: $font-weight-medium;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba($color-primary, 0.15);
+  }
+}

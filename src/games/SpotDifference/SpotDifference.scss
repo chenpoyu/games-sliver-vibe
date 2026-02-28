@@ -1,0 +1,393 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+
+.spot-difference {
+  padding: 0.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.game-phase {
+  animation: sd-fadeIn 0.4s ease;
+}
+
+@keyframes sd-fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.phase-content {
+  text-align: center;
+
+  h2 {
+    font-size: 1.5rem;
+    color: $passport-dark;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ── Intro Card ── */
+.intro-card {
+  background: linear-gradient(135deg, #f0f8ff, #e8f4fd);
+  border-radius: 20px;
+  padding: 1.8rem 1.5rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 2px solid $passport-gold;
+  margin-bottom: 1.2rem;
+
+  &__icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.3rem;
+  }
+
+  &__divider {
+    width: 60px;
+    height: 3px;
+    background: $passport-gold;
+    border-radius: 2px;
+    margin: 0.8rem auto 1.2rem;
+  }
+}
+
+.intro-rules {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.intro-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  background: rgba(255,255,255,0.7);
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+
+  &__icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    font-size: 1.1rem;
+    line-height: 1.45;
+    color: #4a3728;
+  }
+}
+
+.intro-demo {
+  background: rgba(255,255,255,0.8);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  margin-top: 0.5rem;
+
+  &__title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 0.4rem;
+  }
+
+  &__example {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  &__vs {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #c0392b;
+    background: #fadbd8;
+    padding: 0.15rem 0.5rem;
+    border-radius: 8px;
+  }
+
+  &__diff {
+    color: #c0392b;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  &__note {
+    font-size: 0.95rem;
+    color: #888;
+  }
+}
+
+.start-button-area {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+
+  .voice-button {
+    min-width: 250px;
+    font-size: 1.3rem;
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba($passport-gold, 0.35);
+  }
+}
+
+/* ── Playing Phase ── */
+.game-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  &__round {
+    color: $passport-dark;
+  }
+
+  &__theme {
+    color: $passport-gold;
+    background: #fef9e7;
+    padding: 0.15rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  &__found {
+    color: #27ae60;
+  }
+}
+
+.sd-comparison {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.sd-side {
+  flex: 1;
+  max-width: 250px;
+
+  &__label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #555;
+  }
+}
+
+.sd-divider {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #c0392b;
+  padding: 0.2rem 0.4rem;
+  margin-top: 2.5rem;
+  background: #fadbd8;
+  border-radius: 6px;
+}
+
+.sd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  background: #e0d5c5;
+  padding: 3px;
+  border-radius: 12px;
+  border: 2px solid #c8baa5;
+}
+
+.sd-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf8;
+  border: none;
+  border-radius: 6px;
+  position: relative;
+  font-family: inherit;
+  cursor: default;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.15s ease;
+
+  &--clickable {
+    cursor: pointer;
+
+    &:active {
+      transform: scale(0.9);
+    }
+  }
+
+  &__emoji {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  &__check {
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    font-size: 0.7rem;
+    color: #27ae60;
+    font-weight: 800;
+  }
+
+  &--found {
+    background: #d5f5e3;
+    box-shadow: inset 0 0 0 2px #27ae60;
+  }
+
+  &--flash-correct {
+    animation: sd-flash-correct 0.5s ease;
+  }
+
+  &--flash-wrong {
+    animation: sd-flash-wrong 0.4s ease;
+  }
+
+  &--hint {
+    animation: sd-hint-pulse 0.6s ease infinite alternate;
+    box-shadow: inset 0 0 0 2px #e67e22;
+  }
+}
+
+@keyframes sd-flash-correct {
+  0%   { background: #27ae60; transform: scale(1.15); }
+  100% { background: #d5f5e3; transform: scale(1); }
+}
+
+@keyframes sd-flash-wrong {
+  0%, 100% { background: #fffdf8; }
+  30%      { background: #fadbd8; transform: scale(0.92); }
+}
+
+@keyframes sd-hint-pulse {
+  from { background: #fef9e7; }
+  to   { background: #fdebd0; box-shadow: inset 0 0 0 2px #d35400; }
+}
+
+.game-controls-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.8rem;
+}
+
+.hint-btn {
+  background: linear-gradient(135deg, #fef9e7, #fdebd0);
+  color: #d35400;
+  border: 2px solid #e67e22;
+  padding: 0.6rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &--used {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ── Result Phase ── */
+.result-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border: 2px solid $passport-gold;
+  margin-bottom: 1.2rem;
+
+  &__divider {
+    width: 60px;
+    height: 3px;
+    background: $passport-gold;
+    border-radius: 2px;
+    margin: 0.8rem auto 1rem;
+  }
+}
+
+.result-icon {
+  font-size: 4rem;
+  margin-bottom: 0.3rem;
+}
+
+.result-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+.result-round-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9f6f0;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+
+  &__label {
+    font-weight: 700;
+    color: $passport-dark;
+    font-size: 1.05rem;
+  }
+
+  &__stats {
+    font-size: 1rem;
+    color: #555;
+  }
+}
+
+.result-encouragement {
+  font-size: 1.15rem;
+  color: #666;
+  margin-top: 0.8rem;
+  line-height: 1.5;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+
+  .voice-button {
+    min-width: 220px;
+    font-size: 1.15rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 14px;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 420px) {
+  .sd-cell__emoji {
+    font-size: 1.2rem;
+  }
+
+  .sd-side {
+    max-width: 45vw;
+  }
+
+  .sd-grid {
+    gap: 2px;
+    padding: 2px;
+  }
+}

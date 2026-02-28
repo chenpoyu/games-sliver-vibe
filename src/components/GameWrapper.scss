@@ -1,0 +1,104 @@
+/* GameWrapper.scss — 護照內頁風格遊戲容器 */
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.game-wrapper {
+  @include game-container;
+  animation: fade-in 0.4s ease-out;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  &__header {
+    @include passport-page;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-xl;
+    padding: $spacing-md $spacing-lg;
+    gap: $spacing-md;
+
+    @include mobile {
+      flex-direction: column;
+      text-align: center;
+      padding: $spacing-md;
+    }
+  }
+
+  &__back {
+    background: none;
+    border: 2px solid rgba($color-border, 0.4);
+    color: $text-warm;
+    font-size: 18px;
+    font-weight: $font-weight-bold;
+    cursor: pointer;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius-md;
+    transition: all $transition-normal;
+    font-family: $font-family;
+    min-height: auto;
+    min-width: auto;
+
+    &:hover {
+      background: rgba($color-primary, 0.06);
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+  }
+
+  &__title-area {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    flex: 1;
+    justify-content: center;
+  }
+
+  &__emoji {
+    font-size: 2.2em;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    margin: 0;
+    color: $color-primary;
+    letter-spacing: 1px;
+
+    @include mobile {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__category {
+    font-size: 14px;
+    color: $color-gold;
+    font-weight: $font-weight-medium;
+    letter-spacing: 1px;
+  }
+
+  &__player {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    background: rgba($color-primary, 0.05);
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius-md;
+    border: 1px solid rgba($color-border, 0.3);
+  }
+
+  &__player-avatar {
+    font-size: 1.5em;
+  }
+
+  &__player-name {
+    font-size: 16px;
+    color: $text-warm;
+    font-weight: $font-weight-bold;
+  }
+
+  &__content {
+    max-width: 960px;
+    margin: 0 auto;
+    animation: fade-in 0.5s ease-out 0.1s both;
+  }
+}
