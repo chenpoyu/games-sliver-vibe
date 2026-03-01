@@ -347,6 +347,17 @@ const Home = () => {
         >
           切換護照
         </VoiceButton>
+        <VoiceButton
+          onClick={() => navigate('/about')}
+          variant="secondary"
+          size="md"
+          emoji="ℹ️"
+          speakText="關於我們"
+          autoSpeak={false}
+          ariaLabel="關於我們"
+        >
+          關於我們
+        </VoiceButton>
       </footer>
     </div>
   )

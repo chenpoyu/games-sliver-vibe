@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { UserProvider } from './contexts/UserContext'
 import Home from './pages/Home'
 import CreateProfile from './pages/CreateProfile'
+import About from './pages/About'
 import './styles/global.scss'
 
 // Lazy-load game components for better performance
@@ -37,6 +38,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/create-profile" element={<CreateProfile />} />
+            <Route path="/about" element={<About />} />
             <Route path="/games/grocery" element={<GroceryGame />} />
             <Route path="/games/spot-difference" element={<SpotDifference />} />
             <Route path="/games/whack-mole" element={<WhackMole />} />

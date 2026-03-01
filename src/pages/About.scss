@@ -1,0 +1,217 @@
+/* About.scss — 關於我們頁面（護照風格, WCAG 2.1 AA） */
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+@use 'sass:color';
+
+.about {
+  @include game-container;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fade-in 0.5s ease-out;
+
+  // === 標題區（護照封面風格）===
+  &__header {
+    @include flex-column-center;
+    background: $bg-gradient-passport;
+    border-radius: $border-radius-xl;
+    padding: $spacing-2xl $spacing-xl;
+    margin-bottom: $spacing-2xl;
+    color: $text-light;
+    box-shadow: $shadow-passport;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid rgba($color-gold, 0.4);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 2px solid rgba($color-gold, 0.15);
+      border-radius: $border-radius-xl;
+      margin: 12px;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '❖ SilverVibe ❖';
+      position: absolute;
+      bottom: 16px;
+      font-size: 0.8em;
+      color: rgba($color-gold, 0.35);
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      color: $text-light;
+      font-size: $font-size-2xl;
+      margin-bottom: $spacing-sm;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: 4px;
+
+      @include mobile {
+        font-size: $font-size-xl;
+        letter-spacing: 2px;
+      }
+    }
+  }
+
+  &__emblem {
+    font-size: 4em;
+    margin-bottom: $spacing-md;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  }
+
+  &__subtitle {
+    font-size: $font-size-base;
+    color: rgba($color-gold, 0.9);
+    letter-spacing: 2px;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $color-gold, transparent);
+    margin: $spacing-sm 0;
+  }
+
+  // === 內容區段（護照內頁風格）===
+  &__section {
+    @include passport-page;
+    margin-bottom: $spacing-xl;
+    text-align: center;
+
+    h2 {
+      font-size: $font-size-lg;
+      color: $color-primary;
+      margin-bottom: $spacing-lg;
+      letter-spacing: 2px;
+    }
+
+    p {
+      font-size: $font-size-base;
+      color: $text-primary;
+      line-height: 1.8;
+      text-align: left;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+  }
+
+  &__section-icon {
+    font-size: 3em;
+    margin-bottom: $spacing-md;
+    display: block;
+  }
+
+  // === 設計特色列表 ===
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    max-width: 700px;
+    margin: 0 auto;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-lg;
+      text-align: left;
+      background: rgba($color-primary, 0.04);
+      border-radius: $border-radius-md;
+      padding: $spacing-lg;
+      border: 1px solid rgba($color-border, 0.2);
+
+      strong {
+        display: block;
+        font-size: $font-size-base;
+        color: $color-primary;
+        margin-bottom: $spacing-xs;
+      }
+
+      p {
+        font-size: 20px;
+        color: $text-secondary;
+        margin: 0;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  &__feature-icon {
+    font-size: 2.2em;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  // === 使用建議 ===
+  &__tips {
+    display: flex;
+    gap: $spacing-lg;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: $spacing-md;
+  }
+
+  &__tip {
+    @include flex-column-center;
+    background: rgba($color-secondary, 0.06);
+    border: 1px solid rgba($color-secondary, 0.15);
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg $spacing-xl;
+    min-width: 180px;
+    flex: 1;
+
+    p {
+      text-align: center;
+      font-size: 20px;
+      margin: 0;
+    }
+  }
+
+  &__tip-emoji {
+    font-size: 2.5em;
+    margin-bottom: $spacing-sm;
+  }
+
+  // === 底部版權區 ===
+  &__footer {
+    @include flex-column-center;
+    margin-top: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 2px solid rgba($color-border, 0.3);
+    gap: $spacing-lg;
+  }
+
+  &__copyright {
+    text-align: center;
+
+    p {
+      font-size: $font-size-base;
+      color: $text-warm;
+      font-weight: $font-weight-bold;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+  }
+
+  &__copyright-icon {
+    font-size: 2em;
+    color: $color-gold;
+    display: block;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__copyright-sub {
+    font-size: 18px !important;
+    color: $text-secondary !important;
+    font-weight: $font-weight-normal !important;
+    margin-top: $spacing-xs !important;
+  }
+}
